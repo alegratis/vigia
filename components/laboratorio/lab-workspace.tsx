@@ -16,6 +16,7 @@ import { useHidrantesExperience } from "@/lib/laboratorio/use-hidrantes-experien
 import { useDemografiaExperience } from "@/lib/laboratorio/use-demografia-experience"
 import { MUNICIPIOS } from "@/lib/veredas/municipio-toggles"
 import { RedLabotLogo } from "@/components/brand/redlabot-logo"
+import { SatLockupLink } from "@/components/brand/sat-lockup-link"
 import { SatLogo } from "@/components/brand/sat-logo"
 import { ThemeToggle } from "@/components/theme-toggle"
 import type { PrecipitacionAmenazaResponse } from "@/lib/precipitacion/api-types"
@@ -321,13 +322,15 @@ export function LabWorkspace() {
           </a>
         </div>
 
-        <Link
-          href="/"
-          className="flex min-w-0 shrink-0 items-center rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background xl:col-start-2"
-        >
-          <SatLogo variant="wordmark" className="h-7 lg:hidden" />
-          <SatLogo variant="lockup" className="hidden h-9 lg:block" />
-        </Link>
+        <div className="flex min-w-0 shrink-0 items-center xl:col-start-2">
+          <Link
+            href="/"
+            className="flex rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background lg:hidden"
+          >
+            <SatLogo variant="wordmark" className="h-7" />
+          </Link>
+          <SatLockupLink className="hidden h-9 lg:block" />
+        </div>
 
         <div className="flex shrink-0 items-center justify-end gap-2 sm:gap-3 xl:col-start-3">
           <Select value={activeMunicipioValue} onValueChange={handleMunicipioChange}>
