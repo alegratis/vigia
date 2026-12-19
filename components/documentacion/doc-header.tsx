@@ -1,6 +1,6 @@
-import Image from "next/image"
 import Link from "next/link"
 import { ArrowLeft } from "lucide-react"
+import { SatLogo } from "@/components/brand/sat-logo"
 import { ThemeToggle } from "@/components/theme-toggle"
 import { BetaBadge } from "@/components/beta-badge"
 
@@ -19,34 +19,15 @@ interface DocHeaderProps {
 export function DocHeader({
   subtitle = "Documentación",
   backHref = "/",
-  backLabel = "Volver a Vigía",
+  backLabel = "Volver al SAT",
 }: DocHeaderProps) {
   return (
     <header className="sticky top-0 z-40 border-b border-border bg-background/80 backdrop-blur">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
-        <div className="flex items-center gap-2">
-          <span className="relative flex size-9 items-center justify-center">
-            <Image
-              src="/images/vigia-mark-light.png"
-              alt=""
-              width={64}
-              height={49}
-              className="block dark:hidden"
-              priority
-            />
-            <Image
-              src="/images/vigia-mark-dark.png"
-              alt=""
-              width={64}
-              height={49}
-              className="hidden dark:block"
-              priority
-            />
-          </span>
-          <div className="flex flex-col leading-tight">
-            <span className="text-sm font-semibold tracking-tight">Vigía</span>
-            <span className="text-xs text-muted-foreground">{subtitle}</span>
-          </div>
+        <div className="flex items-center gap-3">
+          <SatLogo variant="wordmark" className="h-7" />
+          <span aria-hidden="true" className="h-6 w-px bg-border" />
+          <span className="text-sm text-muted-foreground">{subtitle}</span>
         </div>
 
         <div className="flex items-center gap-1">

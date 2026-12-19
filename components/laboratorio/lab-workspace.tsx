@@ -15,7 +15,8 @@ import { useCompoundVeredas } from "@/lib/riesgo-compuesto/use-compound-veredas"
 import { useHidrantesExperience } from "@/lib/laboratorio/use-hidrantes-experience"
 import { useDemografiaExperience } from "@/lib/laboratorio/use-demografia-experience"
 import { MUNICIPIOS } from "@/lib/veredas/municipio-toggles"
-import { AlejandroPinoLockup } from "@/components/brand/alejandro-pino-logo"
+import { RedLabotLogo } from "@/components/brand/redlabot-logo"
+import { SatLogo } from "@/components/brand/sat-logo"
 import { ThemeToggle } from "@/components/theme-toggle"
 import type { PrecipitacionAmenazaResponse } from "@/lib/precipitacion/api-types"
 import type { ClimaForecastResponse } from "@/lib/clima/api-types"
@@ -283,20 +284,15 @@ export function LabWorkspace() {
 
   const activeMunicipioValue = state.municipio ?? "__all__"
 
-  const headerSubtitle = useMemo(() => {
-    if (state.layers.length === 0) return "Ninguna capa activa"
-    return `${state.layers.length} / ${MAX_ACTIVE_LAYERS} capas activas`
-  }, [state.layers.length])
-
   return (
     <div className="flex h-dvh flex-col overflow-hidden bg-background">
       <header className="flex shrink-0 items-center justify-between gap-2 border-b border-border px-3 py-2 sm:gap-4 sm:px-4 sm:py-2.5 xl:grid xl:grid-cols-[1fr_auto_1fr]">
-        <div className="hidden min-w-0 items-center gap-3 xl:flex">
+        <div className="hidden min-w-0 items-center gap-3 sm:flex">
           <a
             href="https://nasalifelines.org"
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center justify-center rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+            className="hidden items-center justify-center rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background xl:flex"
           >
             <Image
               src="/images/nasa-lifelines-wordmark-darkblue.png"
@@ -313,59 +309,25 @@ export function LabWorkspace() {
               className="hidden h-5 w-auto dark:block"
             />
           </a>
-          <span aria-hidden="true" className="h-6 w-px bg-border" />
-          <AlejandroPinoLockup className="text-foreground" />
-        </div>
-
-        <div className="flex min-w-0 items-center gap-2 sm:gap-3 xl:col-start-2">
+          <span aria-hidden="true" className="hidden h-6 w-px bg-border xl:block" />
           <a
             href="https://www.redlabot.org"
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="RED LabOT — ir a redlabot.org"
-            className="relative hidden h-9 items-center justify-center rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background sm:flex"
+            aria-label="RED LabOT, ir a redlabot.org (se abre en una pestaña nueva)"
+            className="flex items-center rounded-md px-1 text-foreground transition-opacity hover:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
           >
-            <Image
-              src="/images/redlabot-mark-light.png"
-              alt="RED LabOT"
-              width={100}
-              height={45}
-              className="block h-7.5 w-auto dark:hidden"
-              priority
-            />
-            <Image
-              src="/images/redlabot-mark-dark.png"
-              alt="RED LabOT"
-              width={100}
-              height={45}
-              className="hidden h-7.5 w-auto dark:block"
-              priority
-            />
+            <RedLabotLogo className="h-9" />
           </a>
-          <span aria-hidden="true" className="hidden h-9 w-px bg-border sm:block" />
-          <Link href="/" aria-label="Vigía — volver al inicio" className="relative flex size-9 shrink-0 items-center justify-center sm:size-10.5">
-            <Image
-              src="/images/vigia-mark-light.png"
-              alt="Vigía"
-              width={84}
-              height={65}
-              className="block dark:hidden"
-              priority
-            />
-            <Image
-              src="/images/vigia-mark-dark.png"
-              alt="Vigía"
-              width={84}
-              height={65}
-              className="hidden dark:block"
-              priority
-            />
-          </Link>
-          <div className="min-w-0">
-            <p className="truncate text-sm font-medium text-foreground sm:text-base">Laboratorio</p>
-            <p className="hidden truncate text-xs text-muted-foreground sm:block">{headerSubtitle}</p>
-          </div>
         </div>
+
+        <Link
+          href="/"
+          className="flex min-w-0 shrink-0 items-center rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background xl:col-start-2"
+        >
+          <SatLogo variant="wordmark" className="h-7 lg:hidden" />
+          <SatLogo variant="lockup" className="hidden h-9 lg:block" />
+        </Link>
 
         <div className="flex shrink-0 items-center justify-end gap-2 sm:gap-3 xl:col-start-3">
           <Select value={activeMunicipioValue} onValueChange={handleMunicipioChange}>
@@ -383,11 +345,13 @@ export function LabWorkspace() {
               ))}
             </SelectContent>
           </Select>
-          <Button size="sm" variant="secondary" onClick={handleShare} className="hidden sm:inline-flex">
-            <Link2 className="size-3.5" />
-            Compartir vista
-          </Button>
-          <Button size="icon" variant="secondary" onClick={handleShare} className="sm:hidden" aria-label="Compartir vista">
+          <Button
+            size="icon"
+            variant="secondary"
+            onClick={handleShare}
+            aria-label="Compartir vista"
+            title="Compartir vista"
+          >
             <Link2 className="size-3.5" />
           </Button>
           <ServiceStatusDot />
@@ -396,7 +360,7 @@ export function LabWorkspace() {
             size="icon"
             variant="ghost"
             onClick={() => setAboutOpen(true)}
-            aria-label="Acerca de Vigía"
+            aria-label="Acerca del SAT"
             className="text-muted-foreground"
           >
             <Info className="size-4" />

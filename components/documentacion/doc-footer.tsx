@@ -58,7 +58,7 @@ export function DocFooter() {
           FIRMS/GIBS, Copernicus GWIS, DANE, Esri Colombia y OpenStreetMap.
         </p>
         <p className="text-sm text-muted-foreground">
-          &copy; {year} Vigía. Creado por Alejandro Pino, SIG &middot; Director Técnico
+          &copy; {year} SAT de GeoSevilla. Creado por Alejandro Pino, SIG &middot; Director Técnico
           (
           <a href="mailto:apino@redlabot.org" className="text-primary hover:underline">
             apino@redlabot.org

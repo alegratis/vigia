@@ -6,7 +6,7 @@ export function SectionApi() {
     <section id="api" className="flex scroll-mt-24 flex-col gap-4">
       <h2 className="text-2xl font-semibold tracking-tight">API pública</h2>
       <p className="text-pretty leading-relaxed text-muted-foreground">
-        Los datos que produce Vigía también están disponibles para otras aplicaciones: veredas,
+        Los datos que produce el SAT también están disponibles para otras aplicaciones: veredas,
         riesgo compuesto en JSON o GeoJSON, alertas de las últimas 72 horas y sismos recientes. Es
         de solo lectura, no requiere clave y tiene especificación OpenAPI, de modo que se puede
         integrar sin reproducir la lógica de cálculo.

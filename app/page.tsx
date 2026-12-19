@@ -3,9 +3,9 @@ import { redirect } from "next/navigation"
 import { LabWorkspace } from "@/components/laboratorio/lab-workspace"
 
 export const metadata: Metadata = {
-  title: "Vigía",
+  title: "SAT | Sistema de Alertas Tempranas de GeoSevilla",
   description:
-    "Mapa multicapa de amenazas naturales y vulnerabilidad social: deslizamientos, inundaciones, incendios y más sobre el mismo lienzo, con detección de conflicto visual, vista 3D y estado compartible por URL.",
+    "Mapa multicapa de amenazas naturales y vulnerabilidad social: deslizamientos, inundaciones, incendios y más sobre el mismo lienzo, con vista 3D, alertas por SMS y estado compartible por URL.",
 }
 
 const LEGACY_LAYER_SLUGS = new Set([

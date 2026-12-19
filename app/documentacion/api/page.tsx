@@ -9,9 +9,9 @@ import { SectionApiEjemplos } from "@/components/documentacion/api/section-ejemp
 import { SectionApiUsoResponsable } from "@/components/documentacion/api/section-uso-responsable"
 
 export const metadata = {
-  title: "API pública | Documentación | Vigía",
+  title: "API pública | Documentación | SAT",
   description:
-    "Referencia de la API pública de Vigía: veredas, riesgo compuesto, alertas y sismos en JSON y GeoJSON, sin clave, con especificación OpenAPI y ejemplos de integración.",
+    "Referencia de la API pública del SAT: veredas, riesgo compuesto, alertas y sismos en JSON y GeoJSON, sin clave, con especificación OpenAPI y ejemplos de integración.",
 }
 
 const API_SECTIONS = [
@@ -32,9 +32,9 @@ export default function DocumentacionApiPage() {
       <DocHeader subtitle="API pública" backHref="/documentacion" backLabel="Volver a la documentación" />
       <main id="main-content" tabIndex={-1} className="flex-1 focus-visible:outline-none">
         <div className="mx-auto flex w-full max-w-6xl flex-col gap-3 px-4 py-10 sm:px-6 sm:py-12">
-          <h1 className="text-balance text-3xl font-semibold tracking-tight">API pública de Vigía</h1>
+          <h1 className="text-balance text-3xl font-semibold tracking-tight">API pública del SAT</h1>
           <p className="max-w-2xl text-pretty leading-relaxed text-muted-foreground">
-            Referencia para integrar los datos de riesgo, alertas y sismos de Vigía en otras
+            Referencia para integrar los datos de riesgo, alertas y sismos del SAT en otras
             aplicaciones, sin reproducir la lógica de la plataforma.
           </p>
         </div>

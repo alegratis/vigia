@@ -95,19 +95,19 @@ function outageHours(row: HealthRow, nowMs: number): number {
 }
 
 export function buildOutageMessage(labels: string[]): string {
-  const detailed = `VIGIA SISTEMA: caido hace mas de ${OUTAGE_ALERT_HOURS} h: ${labels.join(', ')}. Revise /admin`
+  const detailed = `SAT SISTEMA: caido hace mas de ${OUTAGE_ALERT_HOURS} h: ${labels.join(', ')}. Revise /admin`
   const body =
     toGsm7(detailed).length <= SMS_LIMIT
       ? detailed
-      : `VIGIA SISTEMA: ${labels.length} servicios caidos hace mas de ${OUTAGE_ALERT_HOURS} h. Revise /admin`
+      : `SAT SISTEMA: ${labels.length} servicios caidos hace mas de ${OUTAGE_ALERT_HOURS} h. Revise /admin`
   return toGsm7(body)
 }
 
 export function buildRecoveryMessage(labels: string[], downtimeHours: number | null): string {
   const lasted = downtimeHours === null ? '' : ` (estuvo caido ${Math.max(1, Math.round(downtimeHours))} h)`
-  const detailed = `VIGIA SISTEMA: recuperado${lasted}: ${labels.join(', ')}.`
+  const detailed = `SAT SISTEMA: recuperado${lasted}: ${labels.join(', ')}.`
   const body =
-    toGsm7(detailed).length <= SMS_LIMIT ? detailed : `VIGIA SISTEMA: ${labels.length} servicios recuperados${lasted}.`
+    toGsm7(detailed).length <= SMS_LIMIT ? detailed : `SAT SISTEMA: ${labels.length} servicios recuperados${lasted}.`
   return toGsm7(body)
 }
 
@@ -205,7 +205,7 @@ export async function runHealthCheck(): Promise<HealthCheckSummary> {
 export async function sendTestAlert(): Promise<{ ok: boolean; error: string | null }> {
   const phone = getAlertPhone()
   if (!phone) return { ok: false, error: 'STATUS_ALERT_PHONE no está configurado o no tiene formato internacional (+57...)' }
-  const sent = await sendSms(phone, toGsm7('VIGIA SISTEMA: prueba del aviso de servicios caidos. Si lo lee, el aviso funciona.'))
+  const sent = await sendSms(phone, toGsm7('SAT SISTEMA: prueba del aviso de servicios caidos. Si lo lee, el aviso funciona.'))
   return { ok: sent.ok, error: sent.ok ? null : `${sent.errorCode ?? 'error'}: ${sent.error ?? 'no se pudo enviar'}` }
 }
 

@@ -34,10 +34,10 @@ export function buildOpenApiSpec(origin: string) {
   return {
     openapi: "3.0.3",
     info: {
-      title: "API pública de Vigía",
+      title: "API pública del SAT",
       version: "1.0.0",
       description:
-        "Datos de riesgo, alertas y sismos de Vigía (RED LabOT) para integrar otras aplicaciones sin replicar la lógica. Sin autenticación. Las respuestas se cachean en el borde, así que los datos pueden tener hasta unos minutos de antigüedad; revise `meta.generadoEn`. Vigía no es un sistema oficial de alerta: ante una emergencia llame al 123.",
+        "Datos de riesgo, alertas y sismos del SAT de GeoSevilla (RED LabOT) para integrar otras aplicaciones sin replicar la lógica. Sin autenticación. Las respuestas se cachean en el borde, así que los datos pueden tener hasta unos minutos de antigüedad; revise `meta.generadoEn`. El SAT no es un sistema oficial de alerta: ante una emergencia llame al 123.",
     },
     servers: [{ url: origin }],
     paths: {
@@ -96,7 +96,7 @@ export function buildOpenApiSpec(origin: string) {
       },
       "/api/v1/sismos": {
         get: {
-          summary: "Sismos recientes en el área de Vigía",
+          summary: "Sismos recientes en el área del SAT",
           description: "Une SGC y USGS y elimina duplicados; SGC prevalece.",
           parameters: [
             { name: "minMagnitud", in: "query", schema: { type: "number", minimum: 0, maximum: 10, default: 0 } },

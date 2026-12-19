@@ -25,7 +25,7 @@ const GROUPS: SourceGroup[] = [
       },
       {
         nombre: "Modelo propio de amenaza por deslizamiento",
-        publicador: "Vigía (cálculo propio, inspirado en NASA LHASA v1)",
+        publicador: "SAT (cálculo propio, inspirado en NASA LHASA v1)",
         descripcion:
           "Combina pendiente del terreno (DEM Copernicus GLO-30, vía la API de elevación de Open-Meteo), distancia a la vía más cercana (red vial de OpenStreetMap/Overpass), distancia a la falla geológica más próxima (capa del SGC, ver la ficha siguiente), distancia al movimiento en masa histórico más próximo (inventario del SGC, ver la ficha siguiente) y una anomalía de lluvia reciente frente a su propia línea base histórica de 3 años (archivo histórico de Open-Meteo), calculado en el centroide de cada vereda. Reemplaza al índice de RED LabOT como fuente del color del mapa de deslizamientos: es un modelo propio de esta app, no un índice oficial publicado, pero documentado y con sus factores visibles en el popup de cada vereda. Ver la sección \"Metodología\" más abajo para el detalle completo, paso a paso, de cómo se calcula.",
         url: "https://open-meteo.com/en/docs/elevation-api",
@@ -69,7 +69,7 @@ const GROUPS: SourceGroup[] = [
       },
       {
         nombre: "Modelo propio de amenaza por incendios forestales",
-        publicador: "Vigía (cálculo propio, sobre el Sistema Canadiense de Índices Forestales de Incendio)",
+        publicador: "SAT (cálculo propio, sobre el Sistema Canadiense de Índices Forestales de Incendio)",
         descripcion:
           "Combina pendiente y cercanía a vías (reutilizadas del modelo propio de deslizamiento), recurrencia histórica de focos de NASA FIRMS (ver la ficha siguiente) y el Índice Meteorológico de Incendio (FWI) de hoy (ver la ficha siguiente), calculado en el centroide de cada vereda. Reemplaza a AmenazaIncendios como fuente del color del mapa de incendios y extiende la cobertura a los cuatro municipios, incluidos Zarzal y Roldanillo, que esa capa nunca cubrió. Ver la sección \"Metodología\" más abajo para el detalle completo, paso a paso.",
         url: "https://firms.modaps.eosdis.nasa.gov/api/",
@@ -91,7 +91,7 @@ const GROUPS: SourceGroup[] = [
       },
       {
         nombre: "Índice Meteorológico de Incendio (FWI), calculado por esta app",
-        publicador: "Vigía (implementación propia del sistema del Servicio Forestal de Canadá)",
+        publicador: "SAT (implementación propia del sistema del Servicio Forestal de Canadá)",
         descripcion:
           "Las ecuaciones estándar del Sistema Canadiense de Índices Forestales de Incendio (Van Wagner, 1987; Van Wagner y Pickett, 1985), las mismas detrás de la capa de pronóstico FWI de Copernicus GWIS/EFFIS ya disponible en el mapa, calculadas de forma independiente a partir de temperatura, humedad, viento y lluvia diaria de los últimos 60 días por centroide (archivo histórico de Open-Meteo), en vez de leídas de esa capa: su WMS es solo de teselas, sin consulta por punto (GetCapabilities la marca queryable=\"0\").",
         url: "https://open-meteo.com/en/docs/historical-weather-api",
@@ -113,7 +113,7 @@ const GROUPS: SourceGroup[] = [
       },
       {
         nombre: "Modelo propio de amenaza por inundación",
-        publicador: "Vigía (cálculo propio)",
+        publicador: "SAT (cálculo propio)",
         descripcion:
           "Combina la clase de zonificación oficial (donde exista, 50%), distancia a la quebrada o río más próximo (capa pública de hidrografía, ver la ficha siguiente, 30%) y planicie del terreno (reutilizando la pendiente ya calculada por el modelo de amenaza por deslizamiento, 20%), calculado en el centroide de cada vereda. Extiende la zonificación oficial a los cuatro municipios, incluidos Zarzal y Roldanillo, con nivel de detalle por vereda. Ver la sección \"Metodología\" más abajo para el detalle completo, paso a paso.",
         url: "https://services8.arcgis.com/UYEK9SUzH1am9mbk/arcgis/rest/services/Quebradas/FeatureServer",
@@ -360,7 +360,7 @@ const GROUPS: SourceGroup[] = [
     sources: [
       {
         nombre: "Riesgo compuesto por vereda",
-        publicador: "Vigía (cálculo propio, siguiendo la doctrina OMM/GDACS y el estilo del Índice de Riesgo INFORM)",
+        publicador: "SAT (cálculo propio, siguiendo la doctrina OMM/GDACS y el estilo del Índice de Riesgo INFORM)",
         descripcion:
           "Combina el puntaje/nivel de deslizamientos, el puntaje/nivel de inundaciones (modelo propio), el nivel de incendios forestales (AmenazaIncendios, cruzado por centroide de vereda), el nivel de precipitación (acumulado de 7 días, Open-Meteo) y el puntaje de exposición sísmica (decaimiento espacial desde epicentros USGS/SGC) en un nivel compuesto (el mayor de los cinco, normalizado de 0 a 1) y un puntaje compuesto (promedio ponderado 20%/20%/20%/20%/20%, re-normalizado sobre los que resolvieron), más un reporte narrativo en español generado con plantillas de texto deterministas, nunca con un modelo de lenguaje. Ver la sección \"Metodología\" más abajo para el detalle completo.",
         url: "/documentacion#metodologia",
@@ -379,7 +379,7 @@ export function SectionFuentes() {
       <div className="flex flex-col gap-2">
         <h2 className="text-2xl font-semibold tracking-tight">Fuentes de datos</h2>
         <p className="text-pretty leading-relaxed text-muted-foreground">
-          Vigía no tiene una base de datos propia: cada vista consulta directamente estos
+          El SAT no tiene una base de datos propia: cada vista consulta directamente estos
           servicios públicos, en su mayoría abiertos y sin necesidad de autenticación.
         </p>
       </div>

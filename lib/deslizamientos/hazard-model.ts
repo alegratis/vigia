@@ -2,7 +2,7 @@ import "server-only"
 
 /**
  * Self-computed landslide hazard model, replacing RED LabOT's
- * `VIGIA_Amenaza_IS_Puntos`/`IS_Poligonos` index as the source for the
+ * `Amenaza_IS_Puntos`/`IS_Poligonos` index as the source for the
  * deslizamientos map's coloring (the population/school/hospital exposure
  * panel keeps reading RED LabOT directly — see lib/deslizamientos/client.ts
  * — since there's no other per-vereda population source). Computed at each

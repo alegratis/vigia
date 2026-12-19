@@ -12,12 +12,12 @@ export function SectionApiUsoResponsable() {
         </li>
         <li className="text-pretty">
           <strong className="font-medium text-foreground">Cite la fuente.</strong> Muestre la{" "}
-          <InlineCode>meta.atribucion</InlineCode> de la respuesta, o al menos &quot;Vigía (RED
+          <InlineCode>meta.atribucion</InlineCode> de la respuesta, o al menos &quot;SAT de GeoSevilla (RED
           LabOT)&quot;, junto a los datos que publique.
         </li>
         <li className="text-pretty">
           <strong className="font-medium text-foreground">No lo presente como alerta oficial.</strong>{" "}
-          Vigía es una herramienta de apoyo. Las órdenes de evacuación y las alertas oficiales las
+          El SAT es una herramienta de apoyo. Las órdenes de evacuación y las alertas oficiales las
           emiten las autoridades.
         </li>
         <li className="text-pretty">
@@ -28,7 +28,7 @@ export function SectionApiUsoResponsable() {
         </li>
         <li className="text-pretty">
           <strong className="font-medium text-foreground">Cuéntenos qué construye.</strong> Si
-          integra Vigía en una aplicación o necesita otro dato, escriba a{" "}
+          integra el SAT en una aplicación o necesita otro dato, escriba a{" "}
           <a
             href="mailto:apino@redlabot.org"
             className="text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"

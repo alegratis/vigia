@@ -6,7 +6,7 @@ import { LoginForm } from '@/components/admin/login-form'
 import { isAdminConfigured, isAdminSession } from '@/lib/admin/session'
 
 export const metadata: Metadata = {
-  title: 'Administración | Vigía',
+  title: 'Administración | SAT',
   robots: { index: false, follow: false },
 }
 
@@ -25,7 +25,7 @@ export default async function AdminLoginPage() {
         </Link>
         <h1 className="text-balance text-2xl font-semibold tracking-tight text-foreground">Administración</h1>
         <p className="text-pretty text-sm leading-relaxed text-muted-foreground">
-          Acceso restringido. Desde aquí se activan y desactivan las funciones de Vigía.
+          Acceso restringido. Desde aquí se activan y desactivan las funciones del SAT.
         </p>
       </header>
       {isAdminConfigured() ? (

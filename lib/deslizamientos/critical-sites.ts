@@ -9,7 +9,7 @@ import "server-only"
  *
  * Only 57 (Sevilla) + 36 (Caicedonia) + 1 (Zarzal) = 94 records total, so
  * every point is fetched in one request per municipality with no paging —
- * unlike the ~11,721-point `VIGIA_Amenaza_IS_Puntos` susceptibility layer.
+ * unlike the ~11,721-point `Amenaza_IS_Puntos` susceptibility layer.
  * The whole dataset is a single 2019-07-15 field survey, not a live feed:
  * treat it as "known historical trouble spots," not current monitoring.
  *

@@ -12,9 +12,9 @@ import { SectionApi } from "@/components/documentacion/section-api"
 import { SectionLicencias } from "@/components/documentacion/section-licencias"
 
 export const metadata = {
-  title: "Documentación | Vigía",
+  title: "Documentación | SAT",
   description:
-    "Guía de uso, funcionalidades, fuentes de datos, arquitectura y licencias de código abierto de Vigía, la plataforma de evaluación de riesgos de Sevilla, Caicedonia, Zarzal y Roldanillo.",
+    "Guía de uso, funcionalidades, fuentes de datos, arquitectura y licencias de código abierto del SAT, la plataforma de evaluación de riesgos de Sevilla, Caicedonia, Zarzal y Roldanillo.",
 }
 
 /**
@@ -32,7 +32,7 @@ export default function DocumentacionPage() {
           <h1 className="text-balance text-3xl font-semibold tracking-tight">Documentación</h1>
           <p className="max-w-2xl text-pretty leading-relaxed text-muted-foreground">
             Guía de uso, funcionalidades, fuentes de datos, arquitectura y licencias de código
-            abierto de Vigía.
+            abierto del SAT.
           </p>
         </div>
 

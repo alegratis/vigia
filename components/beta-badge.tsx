@@ -13,7 +13,7 @@ export function BetaBadge({ className }: { className?: string }) {
         "select-none text-[10px] font-medium uppercase tracking-wide text-muted-foreground/50",
         className,
       )}
-      title="Vigía está en fase beta"
+      title="El SAT está en fase beta"
     >
       Beta v0.{BETA_VERSION}
     </span>

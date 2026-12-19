@@ -12,7 +12,7 @@ export interface UpstreamSource {
   optional?: boolean
 }
 
-const USER_AGENT = 'Mozilla/5.0 (compatible; VIGIA-RiskDashboard/1.0; +https://vigia.vercel.app)'
+const USER_AGENT = 'Mozilla/5.0 (compatible; SAT-GeoSevilla/1.0; +https://sat.geosevilla.org)'
 const PROBE_TIMEOUT_MS = 6_000
 
 export const UPSTREAM_SOURCES: UpstreamSource[] = [
@@ -65,7 +65,7 @@ export const UPSTREAM_SOURCES: UpstreamSource[] = [
   },
   {
     id: 'arcgis-amenazas',
-    nombre: 'ArcGIS, amenazas de Vigía',
+    nombre: 'ArcGIS, amenazas de RED LabOT',
     afecta: 'Deslizamientos, inundaciones e incendios',
     url: 'https://services8.arcgis.com/UYEK9SUzH1am9mbk/arcgis/rest/services?f=json',
   },

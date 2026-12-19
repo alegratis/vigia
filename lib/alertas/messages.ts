@@ -61,7 +61,7 @@ export interface BuiltMessage {
 }
 
 export function buildAlertMessage(input: AlertMessageInput): BuiltMessage {
-  const prefix = input.tier === 'actuar' ? 'VIGIA ALERTA: ' : 'VIGIA: '
+  const prefix = input.tier === 'actuar' ? 'SAT ALERTA: ' : 'SAT: '
   const optOut = ' Salir: SALIR'
   const detail = input.detailUrl ? ` Detalle: ${input.detailUrl}.` : ''
 
@@ -75,7 +75,7 @@ export function buildAlertMessage(input: AlertMessageInput): BuiltMessage {
 
 /** Resumen cuando varias veredas o amenazas cambian en el mismo ciclo. */
 export function buildDigestMessage(count: number, tier: AlertTier, detailUrl?: string): BuiltMessage {
-  const prefix = tier === 'actuar' ? 'VIGIA ALERTA: ' : 'VIGIA: '
+  const prefix = tier === 'actuar' ? 'SAT ALERTA: ' : 'SAT: '
   const tail = tier === 'actuar' ? ' Emergencia: 123.' : ''
   const detail = detailUrl ? ` Detalle: ${detailUrl}.` : ''
   const body = `${prefix}${count} avisos nuevos en sus zonas.${tail}${detail} Salir: SALIR`

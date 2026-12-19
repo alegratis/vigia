@@ -6,8 +6,8 @@ import { OFFICIAL_DISCLAIMER } from "@/lib/alertas/consent"
 import { getRecentLiveAlerts, HISTORY_WINDOW_HOURS, type PublicAlert } from "@/lib/alertas/history"
 
 export const metadata: Metadata = {
-  title: "Alertas recientes | Vigía",
-  description: "Alertas por SMS emitidas por Vigía en las últimas 72 horas en Sevilla, Caicedonia, Zarzal y Roldanillo.",
+  title: "Alertas recientes | SAT",
+  description: "Alertas por SMS emitidas por el SAT en las últimas 72 horas en Sevilla, Caicedonia, Zarzal y Roldanillo.",
 }
 
 export const revalidate = 60
