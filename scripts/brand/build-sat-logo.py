@@ -147,6 +147,15 @@ def build(bricolage_path, plex_path):
 
     lockup_width = round(max(label_x + w1 * label_scale, geo_right), 2)
 
+    # Zona clicable de "geosevilla" (con un margen para que sea fácil de tocar), sin pisar el descriptor.
+    box_top = round(line1_base + GEO_GAP - 4, 2)
+    geo_box = {
+        "x": round(label_x - 3, 2),
+        "y": box_top,
+        "width": round(geo_right - label_x + 6, 2),
+        "height": round(height - box_top, 2),
+    }
+
     return {
         "height": height,
         "wordmark_width": wordmark_width,
@@ -157,6 +166,7 @@ def build(bricolage_path, plex_path):
         "label": label_d,
         "geo": geo_d,
         "sevilla": sevilla_d,
+        "geo_box": geo_box,
         "baseline": baseline,
     }
 
@@ -237,6 +247,7 @@ def main(bricolage_path, plex_path):
         f'  label: "{m["label"]}",\n'
         f'  geo: "{m["geo"]}",\n'
         f'  sevilla: "{m["sevilla"]}",\n'
+        f'  geoBox: {{ x: {m["geo_box"]["x"]}, y: {m["geo_box"]["y"]}, width: {m["geo_box"]["width"]}, height: {m["geo_box"]["height"]} }},\n'
         "} as const\n"
     )
     write("lib/brand/sat-logo-paths.ts", ts)
