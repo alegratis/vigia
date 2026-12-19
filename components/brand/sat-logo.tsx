@@ -2,7 +2,7 @@ import { SAT_LOGO } from "@/lib/brand/sat-logo-paths"
 import { cn } from "@/lib/utils"
 
 interface SatLogoProps {
-  /** `lockup` suma el divisor y "Sistema de Alertas Tempranas"; `wordmark` es solo "SAT.". */
+  /** `lockup` suma el divisor, "Sistema de Alertas Tempranas" y "geosevilla"; `wordmark` es solo "SAT.". */
   variant?: "lockup" | "wordmark"
   className?: string
 }
@@ -30,6 +30,8 @@ export function SatLogo({ variant = "lockup", className }: SatLogoProps) {
         <>
           <rect x={SAT_LOGO.dividerX} y={4} width={1} height={32} className="fill-border" />
           <path d={SAT_LOGO.label} className="fill-muted-foreground" />
+          <path d={SAT_LOGO.geo} className="fill-foreground" />
+          <path d={SAT_LOGO.sevilla} className="fill-primary" />
         </>
       )}
     </svg>

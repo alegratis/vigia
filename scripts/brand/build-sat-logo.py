@@ -2,7 +2,7 @@
 Genera la identidad tipográfica del SAT (Sistema de Alertas Tempranas de GeoSevilla):
 
 - public/brand/sat-wordmark-{light,dark}.svg   solo "SAT."
-- public/brand/sat-logo-{light,dark}.svg       "SAT." + divisor + "Sistema de Alertas / Tempranas"
+- public/brand/sat-logo-{light,dark}.svg       "SAT." + divisor + "SISTEMA DE ALERTAS TEMPRANAS" + "geosevilla" en dos tonos
 - public/icon.svg, public/icon-32x32.png, public/apple-icon.png, public/icons/*.png
 - lib/brand/sat-logo-paths.ts                  los mismos trazados, para el componente <SatLogo />
 
@@ -35,13 +35,15 @@ MUTED = {"light": "#526055", "dark": "#98a99b"}
 RULE = {"light": "#cfd8c6", "dark": "#29392e"}
 GOLD = "#d9a21b"
 GREEN = "#2e6b3f"
+LEAF = {"light": "#2e6b3f", "dark": "#8cc59b"}  # "sevilla" en verde hoja, como en geosevilla.org
 PAPER = "#f4f6f0"
 
 WORDMARK_TRACKING = -0.02  # em
 LABEL_TRACKING = 0.14  # em
+GEO_TRACKING = -0.01  # em
 CAP_HEIGHT = 28.0  # altura de las mayúsculas de "SAT." en unidades del logotipo
 LABEL_SIZE = 10.0
-LABEL_GAP = 5.5
+GEO_GAP = 8.0  # espacio entre el descriptor y la parte alta de "geosevilla"
 
 
 def load(path, location):
@@ -92,6 +94,8 @@ def glyph_bounds(font, name):
 def build(bricolage_path, plex_path):
     brico, brico_data = load(bricolage_path, {"wght": 800, "opsz": 96, "wdth": 100})
     plex, plex_data = load(plex_path, {"wght": 600, "wdth": 100})
+    # "geosevilla" va en semibold y con óptica de texto pequeño, como en el encabezado de geosevilla.org.
+    geo_font, geo_data = load(bricolage_path, {"wght": 700, "opsz": 18, "wdth": 100})
 
     upm = brico["head"].unitsPerEm
     cap = brico["OS/2"].sCapHeight
@@ -118,24 +122,30 @@ def build(bricolage_path, plex_path):
     dot_d = outline(brico, dot, scale, origin, baseline)
     wordmark_width = round(origin + dot_right * scale, 2)
 
-    # Descripción en dos líneas, centrada verticalmente respecto de las mayúsculas del wordmark.
+    # Línea 1: descriptor en IBM Plex Sans, con su parte alta alineada a la de las mayúsculas de "SAT.".
     plex_upm = plex["head"].unitsPerEm
     plex_cap = plex["OS/2"].sCapHeight
     label_scale = LABEL_SIZE / plex_upm
     label_cap = plex_cap * label_scale
-    block = label_cap * 2 + LABEL_GAP
-    top = (height - block) / 2
-    line1_base = top + label_cap
-    line2_base = line1_base + LABEL_GAP + label_cap
-
-    l1, w1 = shape(plex, plex_data, "SISTEMA DE ALERTAS", LABEL_TRACKING)
-    l2, w2 = shape(plex, plex_data, "TEMPRANAS", LABEL_TRACKING)
+    line1_base = (baseline - CAP_HEIGHT) + label_cap
 
     divider_x = round(wordmark_width + 13, 2)
     label_x = divider_x + 13
-    label1_d = outline(plex, l1, label_scale, label_x, line1_base)
-    label2_d = outline(plex, l2, label_scale, label_x, line2_base)
-    lockup_width = round(label_x + max(w1, w2) * label_scale, 2)
+    l1, w1 = shape(plex, plex_data, "SISTEMA DE ALERTAS TEMPRANAS", LABEL_TRACKING)
+    label_d = outline(plex, l1, label_scale, label_x, line1_base)
+
+    # Línea 2: "geosevilla" en dos tonos (como la marca de GeoSevilla), con la base sobre la de "SAT.".
+    cmap = geo_font.getBestCmap()
+    ascender = glyph_bounds(geo_font, cmap[ord("l")])[3]
+    geo_scale = (baseline - line1_base - GEO_GAP) / ascender
+    placements, _ = shape(geo_font, geo_data, "geosevilla", GEO_TRACKING)
+    geo_origin = label_x - glyph_bounds(geo_font, placements[0][0])[0] * geo_scale
+    geo_d = outline(geo_font, placements[:3], geo_scale, geo_origin, baseline)
+    sevilla_d = outline(geo_font, placements[3:], geo_scale, geo_origin, baseline)
+    last_name, last_x = placements[-1]
+    geo_right = geo_origin + (last_x + glyph_bounds(geo_font, last_name)[2]) * geo_scale
+
+    lockup_width = round(max(label_x + w1 * label_scale, geo_right), 2)
 
     return {
         "height": height,
@@ -144,8 +154,9 @@ def build(bricolage_path, plex_path):
         "divider_x": divider_x,
         "letters": letters_d,
         "dot": dot_d,
-        "label1": label1_d,
-        "label2": label2_d,
+        "label": label_d,
+        "geo": geo_d,
+        "sevilla": sevilla_d,
         "baseline": baseline,
     }
 
@@ -164,7 +175,8 @@ def lockup_svg(m, mode):
         f'width="{m["lockup_width"]}" height="{m["height"]}" role="img" aria-label="SAT, Sistema de Alertas Tempranas de GeoSevilla">'
         f'<path fill="{INK[mode]}" d="{m["letters"]}"/><path fill="{GOLD}" d="{m["dot"]}"/>'
         f'<rect x="{m["divider_x"]}" y="4" width="1" height="32" fill="{RULE[mode]}"/>'
-        f'<path fill="{MUTED[mode]}" d="{m["label1"]}{m["label2"]}"/></svg>\n'
+        f'<path fill="{MUTED[mode]}" d="{m["label"]}"/>'
+        f'<path fill="{INK[mode]}" d="{m["geo"]}"/><path fill="{LEAF[mode]}" d="{m["sevilla"]}"/></svg>\n'
     )
 
 
@@ -222,7 +234,9 @@ def main(bricolage_path, plex_path):
         f"  dividerX: {m['divider_x']},\n"
         f'  letters: "{m["letters"]}",\n'
         f'  dot: "{m["dot"]}",\n'
-        f'  label: "{m["label1"]}{m["label2"]}",\n'
+        f'  label: "{m["label"]}",\n'
+        f'  geo: "{m["geo"]}",\n'
+        f'  sevilla: "{m["sevilla"]}",\n'
         "} as const\n"
     )
     write("lib/brand/sat-logo-paths.ts", ts)

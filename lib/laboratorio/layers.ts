@@ -356,7 +356,8 @@ export const LAYER_DEFINITIONS: Record<LayerKey, LayerDefinition> = {
 
 /** Rail groups, rendered in order with a separator between each. */
 export const LAYER_GROUPS: LayerKey[][] = [
-  ["deslizamientos", "inundaciones", "incendios", "precipitacion", "sismologia"],
+  ["deslizamientos", "inundaciones", "incendios"],
+  ["precipitacion", "sismologia"],
   ["clima", "demografia", "riesgo-compuesto"],
   ["hidrantes"],
 ]
