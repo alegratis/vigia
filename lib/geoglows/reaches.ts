@@ -57,7 +57,7 @@ export async function getAoiReaches(): Promise<GeoglowsReachFeatureCollection> {
 
   const [res, names] = await Promise.all([
     fetch(`${LAYER_QUERY}?${params.toString()}`, {
-      headers: { "User-Agent": "Mozilla/5.0 (compatible; Vigia/1.0)" },
+      headers: { "User-Agent": "Mozilla/5.0 (compatible; SAT-GeoSevilla/1.0)" },
       next: { revalidate: 3600 },
     }),
     getNamesByReach(),

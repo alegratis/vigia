@@ -4,8 +4,8 @@ import { ArrowLeft } from "lucide-react"
 import { CONSENT_VERSION, OFFICIAL_DISCLAIMER } from "@/lib/alertas/consent"
 
 export const metadata: Metadata = {
-  title: "Aviso de privacidad | Vigía",
-  description: "Cómo trata Vigía el número de celular de quienes se suscriben a las alertas por SMS.",
+  title: "Aviso de privacidad | SAT",
+  description: "Cómo trata el SAT el número de celular de quienes se suscriben a las alertas por SMS.",
 }
 
 const SECTIONS: { title: string; body: string[] }[] = [

@@ -1,6 +1,6 @@
 /**
  * Shared, client-safe metadata for the landslide susceptibility levels
- * (`IS_nivel`) published in the `VIGIA_Amenaza_IS_Puntos`/`IS_Poligonos`
+ * (`IS_nivel`) published in the `Amenaza_IS_Puntos`/`IS_Poligonos`
  * ArcGIS Online layers (see lib/deslizamientos/client.ts). No server
  * imports.
  */
@@ -49,7 +49,7 @@ export function isSusceptibilityLevel(value: string): value is SusceptibilityLev
 }
 
 /**
- * The `VIGIA_Amenaza_IS_*` layers store `IS_nivel` as upper snake case
+ * The `Amenaza_IS_*` layers store `IS_nivel` as upper snake case
  * (`MUY_ALTO`, `ALTO`, `MEDIO`, `BAJO`, `MUY_BAJO`) rather than the title
  * case used throughout this app's UI and the older
  * `amenaza_por_deslizamiento` layer. Normalizing here keeps every

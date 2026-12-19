@@ -8,7 +8,7 @@ import "server-only"
  *
  * Three independent sources:
  *
- * - `VIGIA_Amenaza_IS_Puntos` population/infrastructure grid (~11,721
+ * - `Amenaza_IS_Puntos` population/infrastructure grid (~11,721
  *   points, Sevilla + Caicedonia only — see lib/deslizamientos/client.ts),
  *   restricted to its own municipio before testing (cheap prefilter, and
  *   the honest thing to do — a Sevilla grid point should never count

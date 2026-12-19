@@ -68,6 +68,6 @@ export function nearestPoint<T extends { lat: number; lon: number }>(
 
 /** postMessage payload broadcast by the bridge snippet embedded in a qgis2web export. */
 export interface MapBoundsMessage {
-  type: "vigia:map-bounds"
+  type: "sat:map-bounds"
   bounds: MapBounds
 }

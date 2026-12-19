@@ -14,7 +14,7 @@ export function SectionApiIntro() {
     <section id="introduccion" className="flex scroll-mt-24 flex-col gap-4">
       <h2 className="text-2xl font-semibold tracking-tight">Introducción</h2>
       <p className="text-pretty leading-relaxed text-muted-foreground">
-        La API de Vigía entrega en JSON los datos que produce la plataforma, para que otras
+        La API del SAT entrega en JSON los datos que produce la plataforma, para que otras
         aplicaciones los usen sin reproducir la lógica de cálculo. Es de solo lectura, no requiere
         clave ni registro y admite llamadas desde cualquier origen (CORS abierto).
       </p>
@@ -64,7 +64,7 @@ export function SectionApiIntro() {
       </div>
 
       <p className="text-pretty rounded-lg border border-border bg-muted/40 p-3 text-sm leading-relaxed text-muted-foreground">
-        <strong className="font-medium text-foreground">Vigía no es un sistema oficial de alerta.</strong>{" "}
+        <strong className="font-medium text-foreground">El SAT no es un sistema oficial de alerta.</strong>{" "}
         Los datos son una ayuda para la toma de decisiones. Ante una emergencia, llame al 123.
       </p>
     </section>

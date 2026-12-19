@@ -1,5 +1,5 @@
 /**
- * NASA FIRMS active-fire monitoring configuration for the Vigía study area.
+ * NASA FIRMS active-fire monitoring configuration for the SAT study area.
  *
  * Priority zone: Valle del Cauca — Sevilla, Caicedonia, Zarzal and
  * Roldanillo. The bounding box adds a margin around the four municipalities

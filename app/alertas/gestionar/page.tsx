@@ -4,8 +4,8 @@ import { ArrowLeft } from "lucide-react"
 import { ManageSubscription } from "@/components/alertas/manage-subscription"
 
 export const metadata: Metadata = {
-  title: "Gestionar alertas | Vigía",
-  description: "Cambie las zonas, pause o cancele sus alertas por SMS de Vigía.",
+  title: "Gestionar alertas | SAT",
+  description: "Cambie las zonas, pause o cancele sus alertas por SMS del SAT.",
   robots: { index: false, follow: false },
 }
 

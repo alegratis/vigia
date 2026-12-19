@@ -9,7 +9,7 @@ import { getAlertHistory, type HistoryMode } from '@/lib/admin/history'
 import { cn } from '@/lib/utils'
 
 export const metadata: Metadata = {
-  title: 'Historial de alertas | Vigía',
+  title: 'Historial de alertas | SAT',
   robots: { index: false, follow: false },
 }
 

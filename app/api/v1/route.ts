@@ -5,7 +5,7 @@ export const OPTIONS = preflight
 export async function GET() {
   return ok(
     {
-      nombre: "API pública de Vigía",
+      nombre: "API pública del SAT",
       version: "v1",
       especificacion: "/api/v1/openapi.json",
       recursos: {

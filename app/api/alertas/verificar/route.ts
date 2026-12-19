@@ -82,7 +82,7 @@ export async function POST(request: Request) {
   const origin = siteOrigin()
   const manageUrl = origin ? `${origin}/alertas/gestionar#${token}` : null
   const zoneCount = preferences.value.zones.length
-  const welcome = `VIGIA: alertas activadas para ${zoneCount} zona${zoneCount === 1 ? '' : 's'}. ${
+  const welcome = `SAT: alertas activadas para ${zoneCount} zona${zoneCount === 1 ? '' : 's'}. ${
     manageUrl ? `Gestione su suscripcion: ${manageUrl} ` : ''
   }Para salir responda SALIR. No es sistema oficial; en emergencia llame al 123.`
   await sendSms(phone.value, welcome)

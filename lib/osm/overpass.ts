@@ -119,7 +119,7 @@ const MIRROR_TIMEOUT_MS = 7000
 const REQUEST_HEADERS = {
   "Content-Type": "application/x-www-form-urlencoded",
   Accept: "application/json",
-  "User-Agent": "VIGIA-RiskDashboard/1.0 (+https://vigia.vercel.app)",
+  "User-Agent": "SAT-GeoSevilla/1.0 (+https://sat.geosevilla.org)",
 }
 
 async function queryOverpassMirror(

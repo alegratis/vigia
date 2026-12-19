@@ -16,6 +16,7 @@ import { useHidrantesExperience } from "@/lib/laboratorio/use-hidrantes-experien
 import { useDemografiaExperience } from "@/lib/laboratorio/use-demografia-experience"
 import { MUNICIPIOS } from "@/lib/veredas/municipio-toggles"
 import { AlejandroPinoLockup } from "@/components/brand/alejandro-pino-logo"
+import { SatLogo } from "@/components/brand/sat-logo"
 import { ThemeToggle } from "@/components/theme-toggle"
 import type { PrecipitacionAmenazaResponse } from "@/lib/precipitacion/api-types"
 import type { ClimaForecastResponse } from "@/lib/clima/api-types"
@@ -343,23 +344,12 @@ export function LabWorkspace() {
             />
           </a>
           <span aria-hidden="true" className="hidden h-9 w-px bg-border sm:block" />
-          <Link href="/" aria-label="Vigía — volver al inicio" className="relative flex size-9 shrink-0 items-center justify-center sm:size-10.5">
-            <Image
-              src="/images/vigia-mark-light.png"
-              alt="Vigía"
-              width={84}
-              height={65}
-              className="block dark:hidden"
-              priority
-            />
-            <Image
-              src="/images/vigia-mark-dark.png"
-              alt="Vigía"
-              width={84}
-              height={65}
-              className="hidden dark:block"
-              priority
-            />
+          <Link
+            href="/"
+            className="flex shrink-0 items-center rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+          >
+            <SatLogo variant="wordmark" className="h-7 lg:hidden" />
+            <SatLogo variant="lockup" className="hidden h-8 lg:block" />
           </Link>
           <div className="min-w-0">
             <p className="truncate text-sm font-medium text-foreground sm:text-base">Laboratorio</p>
@@ -396,7 +386,7 @@ export function LabWorkspace() {
             size="icon"
             variant="ghost"
             onClick={() => setAboutOpen(true)}
-            aria-label="Acerca de Vigía"
+            aria-label="Acerca del SAT"
             className="text-muted-foreground"
           >
             <Info className="size-4" />

@@ -32,7 +32,7 @@ const linkClass =
   "font-medium text-foreground underline underline-offset-4 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
 
 /**
- * "Acerca de" modal: what Vigía is, how to use it in a few lines, and
+ * "Acerca de" modal: what SAT is, how to use it in a few lines, and
  * credits. Opened only from the header button — never automatically.
  */
 export function AboutDialog({ open, onOpenChange }: AboutDialogProps) {
@@ -40,16 +40,16 @@ export function AboutDialog({ open, onOpenChange }: AboutDialogProps) {
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="max-h-[85vh] gap-5 overflow-y-auto sm:max-w-lg">
         <DialogHeader>
-          <DialogTitle>Acerca de Vigía</DialogTitle>
+          <DialogTitle>Acerca del SAT</DialogTitle>
           <DialogDescription>
-            Plataforma abierta de evaluación de amenazas naturales y vulnerabilidad social.
+            Sistema de Alertas Tempranas de GeoSevilla: amenazas naturales y vulnerabilidad social.
           </DialogDescription>
         </DialogHeader>
 
         <section className="flex flex-col gap-2 text-sm leading-relaxed text-muted-foreground">
           <h3 className="text-sm font-semibold text-foreground">Qué es</h3>
           <p>
-            Vigía reúne en un solo mapa las amenazas y la vulnerabilidad de Sevilla, Caicedonia, Zarzal y
+            El SAT reúne en un solo mapa las amenazas y la vulnerabilidad de Sevilla, Caicedonia, Zarzal y
             Roldanillo. Agrega datos públicos en vivo, sin base de datos propia, para apoyar la prevención. No
             es un pronóstico oficial.
           </p>

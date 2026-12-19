@@ -7,7 +7,7 @@ export const dynamic = 'force-dynamic'
 export const maxDuration = 30
 
 /**
- * Estado de las fuentes externas de las que depende Vigía. Público en forma
+ * Estado de las fuentes externas de las que depende el SAT. Público en forma
  * resumida; el detalle de errores solo se incluye con sesión de administración.
  */
 export async function GET() {

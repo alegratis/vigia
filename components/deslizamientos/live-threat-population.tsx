@@ -27,7 +27,7 @@ interface LiveThreatPopulationProps {
 
 /**
  * Population and critical-infrastructure exposure to landslide
- * susceptibility, by threat level, from RED LabOT's `VIGIA_Amenaza_IS_*`
+ * susceptibility, by threat level, from RED LabOT's `Amenaza_IS_*`
  * index. Figures are rounded to whole units for display.
  */
 export function LiveThreatPopulation({

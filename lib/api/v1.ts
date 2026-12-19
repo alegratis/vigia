@@ -10,7 +10,7 @@ const CORS_HEADERS = {
 }
 
 export const API_ATTRIBUTION =
-  "Vigía (RED LabOT). Datos derivados de IDEAM, SGC, USGS, Open-Meteo, DANE y otras fuentes abiertas; consulte /documentacion para la metodología."
+  "SAT de GeoSevilla (RED LabOT). Datos derivados de IDEAM, SGC, USGS, Open-Meteo, DANE y otras fuentes abiertas; consulte /documentacion para la metodología."
 
 export function preflight() {
   return new NextResponse(null, { status: 204, headers: CORS_HEADERS })

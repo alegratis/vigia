@@ -1,10 +1,10 @@
-# Vigía
+# SAT, Sistema de Alertas Tempranas de GeoSevilla
 
-**Vigía** es una plataforma de código abierto para la transformación de condiciones de vulnerabilidad social frente a amenazas naturales en cuatro municipios del Valle del Cauca, Colombia: **Sevilla, Caicedonia, Zarzal y Roldanillo**.
+El **SAT** (Sistema de Alertas Tempranas de GeoSevilla) es una plataforma de código abierto para la transformación de condiciones de vulnerabilidad social frente a amenazas naturales en cuatro municipios del Valle del Cauca, Colombia: **Sevilla, Caicedonia, Zarzal y Roldanillo**.
 
 Cruza fenómenos naturales de deslizamiento, inundación e incendio forestal con la población y la infraestructura crítica expuestas, combinando índices de amenaza estáticos con pronósticos y monitoreo en vivo de fuentes abiertas. Ese cruce se completa con el Índice de Vulnerabilidad Social (IVS) de la capa de Demografía, que mide la condición social previa de la población, no el peligro del lugar. La app no mantiene una base de datos propia: cada capa es una agregación en tiempo real sobre servicios geoespaciales públicos (ArcGIS, WMS, WMTS, APIs REST).
 
-> **Vigía está en línea:** accede a la plataforma en **[vigia.redlabot.org](https://vigia.redlabot.org)**. Está en fase **beta**; el indicador de versión (`Beta v0.N`) aparece en la ventana "Acerca de" y en la documentación, y avanza por sí solo con cada integración al repositorio.
+> **El SAT vivirá en [sat.geosevilla.org](https://sat.geosevilla.org)** (dominio por asignar). Está en fase **beta**; el indicador de versión (`Beta v0.N`) aparece en la ventana "Acerca de" y en la documentación, y avanza por sí solo con cada integración al repositorio.
 
 ## El mapa
 
@@ -101,7 +101,7 @@ Las fuentes keyless (Open-Meteo, GEOGLOWS, USGS, Copernicus GWIS/EFFIS, DANE) no
 
 ## Fuentes de datos
 
-Vigía integra datos públicos de NASA POWER, GPM IMERG, NASA FIRMS (VIIRS y MODIS), NASA SMAP L4, Open-Meteo, GEOGLOWS, USGS, el Servicio Geológico Colombiano, Copernicus GWIS/EFFIS, el geoportal del DANE y la Secretaría de Infraestructura del Valle del Cauca, además de los índices de susceptibilidad propios de RED LabOT. Los datos meteorológicos y de pronóstico provienen de modelos numéricos, no de observación directa, y se presentan como apoyo a la prevención, no como pronóstico oficial. El detalle completo de cada fuente, su frecuencia de actualización y su metodología vive en `/documentacion`.
+El SAT integra datos públicos de NASA POWER, GPM IMERG, NASA FIRMS (VIIRS y MODIS), NASA SMAP L4, Open-Meteo, GEOGLOWS, USGS, el Servicio Geológico Colombiano, Copernicus GWIS/EFFIS, los archivos abiertos del DANE y la Secretaría de Infraestructura del Valle del Cauca, además de los índices de susceptibilidad propios de RED LabOT. Los datos meteorológicos y de pronóstico provienen de modelos numéricos, no de observación directa, y se presentan como apoyo a la prevención, no como pronóstico oficial. El detalle completo de cada fuente, su frecuencia de actualización y su metodología vive en `/documentacion`.
 
 ## Licencia
 

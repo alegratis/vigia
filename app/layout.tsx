@@ -11,25 +11,22 @@ const brand = IBM_Plex_Sans({
 })
 
 export const metadata: Metadata = {
-  title: 'Vigía. Vulnerabilidad social y riesgo compuesto',
+  title: 'SAT | Sistema de Alertas Tempranas de GeoSevilla',
   description:
-    'Plataforma de código abierto para la transformación de condiciones de vulnerabilidad social frente a amenazas naturales, conectada a un backend QGIS.',
+    'Sistema de Alertas Tempranas de GeoSevilla: amenazas naturales, vulnerabilidad social y alertas por SMS para Sevilla, Caicedonia, Zarzal y Roldanillo, en el Valle del Cauca.',
   generator: 'v0.app',
-  applicationName: 'Vigía',
+  applicationName: 'SAT',
   appleWebApp: {
     capable: true,
-    title: 'Vigía',
+    title: 'SAT',
     statusBarStyle: 'default',
   },
   icons: {
     icon: [
       {
-        url: '/icon-light-32x32.png',
-        media: '(prefers-color-scheme: light)',
-      },
-      {
-        url: '/icon-dark-32x32.png',
-        media: '(prefers-color-scheme: dark)',
+        url: '/icon-32x32.png',
+        sizes: '32x32',
+        type: 'image/png',
       },
       {
         url: '/icon.svg',
@@ -43,8 +40,8 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   colorScheme: 'light dark',
   themeColor: [
-    { media: '(prefers-color-scheme: light)', color: 'white' },
-    { media: '(prefers-color-scheme: dark)', color: 'black' },
+    { media: '(prefers-color-scheme: light)', color: '#f4f6f0' },
+    { media: '(prefers-color-scheme: dark)', color: '#0f1612' },
   ],
 }
 

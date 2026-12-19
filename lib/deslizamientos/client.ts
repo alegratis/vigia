@@ -8,7 +8,7 @@ import "server-only"
  * layers, no auth needed, same publishing pattern GEOGLOWS uses for the flood
  * layer (lib/geoglows/live-map.ts):
  *
- * - `VIGIA_Amenaza_IS_Puntos`: 11,721 points, same attributes as the polygon
+ * - `Amenaza_IS_Puntos`: 11,721 points, same attributes as the polygon
  *   layer below but without geometry rings. Once also the deslizamientos
  *   map's own visual (rendered as canvas dots) — now superseded there by
  *   this app's own hazard model (lib/deslizamientos/hazard-model.ts), which
@@ -16,7 +16,7 @@ import "server-only"
  *   for `getSusceptibilityPointsForAggregation`'s population/infrastructure
  *   counts (see lib/veredas/aggregate.ts) — there's no equivalent per-vereda
  *   population source to fall back to.
- * - `VIGIA_Amenaza_IS_Poligonos`: same 11,721 records with polygon geometry —
+ * - `Amenaza_IS_Poligonos`: same 11,721 records with polygon geometry —
  *   used only for server-side aggregate stats (population + exposure sums by
  *   level), never downloaded whole.
  *
@@ -30,7 +30,7 @@ import "server-only"
  * function below normalizes to the app's title-case SusceptibilityLevel
  * scheme via `normalizeSusceptibilityLevel` before returning.
  *
- * Docs: https://services8.arcgis.com/UYEK9SUzH1am9mbk/arcgis/rest/services/VIGIA_Amenaza_IS_Puntos/FeatureServer
+ * Docs: see `SERVICE_ROOT` below (RED LabOT's ArcGIS Online hazard FeatureServer)
  */
 
 import type { ExposureByLevel, PopulationByLevel } from "./api-types"

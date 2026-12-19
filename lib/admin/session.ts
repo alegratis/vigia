@@ -2,7 +2,7 @@ import 'server-only'
 import { createHash, createHmac, timingSafeEqual } from 'node:crypto'
 import { cookies } from 'next/headers'
 
-const COOKIE_NAME = 'vigia_admin'
+const COOKIE_NAME = 'sat_admin'
 const SESSION_SECONDS = 60 * 60 * 8
 
 function adminSecret(): string | null {
@@ -15,7 +15,7 @@ function digest(value: string): Buffer {
 }
 
 function signature(expiresAt: number, secret: string): string {
-  return createHmac('sha256', secret).update(`vigia-admin:${expiresAt}`).digest('hex')
+  return createHmac('sha256', secret).update(`sat-admin:${expiresAt}`).digest('hex')
 }
 
 export function isAdminConfigured(): boolean {

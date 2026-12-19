@@ -6,7 +6,7 @@
  * municipality's MapServer:
  * https://infraestructura.valledelcauca.gov.co/server/rest/services/{Sevilla,Caicedonia,Zarzal}/MapServer/1
  *
- * This is a different signal than the modeled `VIGIA_Amenaza_IS_*`
+ * This is a different signal than the modeled `Amenaza_IS_*`
  * susceptibility index (lib/deslizamientos/client.ts): these are specific,
  * ground-verified failure points from a single field survey, not a
  * continuous statistical model. No server imports here — kept separate from

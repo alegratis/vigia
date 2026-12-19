@@ -65,7 +65,7 @@ export function SectionLicencias() {
     <section id="licencias" className="flex flex-col gap-4 scroll-mt-24">
       <h2 className="text-2xl font-semibold tracking-tight">Licencia y uso del código</h2>
       <p className="text-pretty leading-relaxed text-muted-foreground">
-        El repositorio de Vigía es público para que cualquiera pueda leer su código, auditarlo y
+        El repositorio del SAT es público para que cualquiera pueda leer su código, auditarlo y
         aprender de él, creado por Alejandro Pino (SIG &middot; Director Técnico). La plataforma en
         sí, el sitio que estás usando, es de uso público y gratuito. El código fuente, en
         cambio, todavía no tiene una licencia de código abierto: las dependencias que trae la app
@@ -85,7 +85,7 @@ export function SectionLicencias() {
             <a href="mailto:apino@redlabot.org" className="text-primary hover:underline">
               apino@redlabot.org
             </a>
-            ). El repositorio de Vigía es público para consulta y auditoría, pero el código fuente
+            ). El repositorio del SAT es público para consulta y auditoría, pero el código fuente
             no está bajo una licencia de código abierto: por ahora no se permite usarlo, copiarlo,
             modificarlo o redistribuirlo sin permiso escrito del autor, mientras se termina de
             definir y estabilizar su funcionalidad. La{" "}

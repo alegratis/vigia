@@ -5,7 +5,7 @@ export function SectionResumen() {
     <section id="resumen" className="flex flex-col gap-4 scroll-mt-24">
       <h2 className="text-2xl font-semibold tracking-tight">Resumen</h2>
       <p className="text-pretty leading-relaxed text-muted-foreground">
-        Vigía es una plataforma de código abierto para la transformación de condiciones de
+        El SAT es una plataforma de código abierto para la transformación de condiciones de
         vulnerabilidad social frente a amenazas naturales en cuatro municipios del Valle del
         Cauca, Colombia: Sevilla, Caicedonia, Zarzal y Roldanillo. Cruza fenómenos naturales de
         deslizamiento, inundación e incendio forestal con la población y la infraestructura
@@ -16,7 +16,7 @@ export function SectionResumen() {
           Demografía
         </a>
         , que mide la condición social previa de la población, no el peligro del lugar. Todo se
-        consulta en un único mapa multicapa que abre directamente al entrar a Vigía.
+        consulta en un único mapa multicapa que abre directamente al entrar al SAT.
       </p>
       <p className="text-pretty leading-relaxed text-muted-foreground">
         La aplicación no mantiene una base de datos propia: cada vista es una capa de agregación
@@ -68,7 +68,7 @@ export function SectionResumen() {
         <div className="flex flex-col gap-1 sm:flex-1">
           <p className="text-sm font-medium text-foreground">NASA Lifelines</p>
           <p className="max-w-md text-pretty text-sm leading-relaxed text-muted-foreground">
-            Vigía forma parte de la comunidad de NASA Lifelines, una iniciativa de la División de
+            El SAT forma parte de la comunidad de NASA Lifelines, una iniciativa de la División de
             Ciencias de la Tierra de la NASA y la firma DevGlobal que impulsa el uso de datos
             satelitales para fortalecer la acción humanitaria.
           </p>

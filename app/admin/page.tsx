@@ -11,7 +11,7 @@ import { isAdminSession } from '@/lib/admin/session'
 import { getAlertStatus, type AlertStatus } from '@/lib/admin/status'
 
 export const metadata: Metadata = {
-  title: 'Administración | Vigía',
+  title: 'Administración | SAT',
   robots: { index: false, follow: false },
 }
 
@@ -74,7 +74,7 @@ export default async function AdminPage() {
         </div>
         <h1 className="text-balance text-3xl font-semibold tracking-tight text-foreground">Administración</h1>
         <p className="text-pretty text-sm leading-relaxed text-muted-foreground">
-          Interruptores de las funciones de Vigía. Los cambios se guardan en la base de datos y se aplican desde el siguiente ciclo, sin volver a publicar.
+          Interruptores de las funciones del SAT. Los cambios se guardan en la base de datos y se aplican desde el siguiente ciclo, sin volver a publicar.
         </p>
       </header>
 

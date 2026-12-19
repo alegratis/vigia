@@ -25,7 +25,7 @@ import type { Bbox } from "./usgs"
 
 const SGC_LIVE_URL = "https://archive.sgc.gov.co/feed/v1.0.1/summary/five_days_all.json"
 
-const SGC_USER_AGENT = "Mozilla/5.0 (compatible; VIGIA-RiskDashboard/1.0; +https://vigia.vercel.app)"
+const SGC_USER_AGENT = "Mozilla/5.0 (compatible; SAT-GeoSevilla/1.0; +https://sat.geosevilla.org)"
 
 /** Days of history the feed covers — surfaced in the UI. */
 export const SGC_LIVE_WINDOW_DAYS = 5

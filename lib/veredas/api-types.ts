@@ -86,7 +86,7 @@ export interface VeredaProperties {
   /** Magnitude of that nearest epicenter. */
   seismicNearestMagnitude: number | null
 
-  /** RED LabOT `VIGIA_Amenaza_IS_Puntos` grid points used for this vereda's population/infrastructure sums below. 0 means no coverage (Zarzal, which that layer never covered). */
+  /** RED LabOT `Amenaza_IS_Puntos` grid points used for this vereda's population/infrastructure sums below. 0 means no coverage (Zarzal, which that layer never covered). */
   puntosMuestra: number
 
   /** Population sums sourced from RED LabOT's susceptibility layer's per-point population attribution — `null` where uncovered. */

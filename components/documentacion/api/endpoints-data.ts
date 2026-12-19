@@ -1,4 +1,4 @@
-export const API_BASE_URL = "https://vigia.redlabot.org"
+export const API_BASE_URL = "https://sat.geosevilla.org"
 
 export interface ApiParam {
   name: string
@@ -28,14 +28,14 @@ export interface ApiGroup {
   endpoints: ApiEndpoint[]
 }
 
-const ATRIBUCION = "Vigía (RED LabOT). Datos derivados de IDEAM, SGC, USGS…"
+const ATRIBUCION = "SAT de GeoSevilla (RED LabOT). Datos derivados de IDEAM, SGC, USGS…"
 
 export const API_GROUPS: ApiGroup[] = [
   {
     id: "veredas",
     title: "Veredas",
     intro:
-      "Catálogo de las veredas y cascos urbanos que cubre Vigía. Sirve para obtener los códigos que luego se usan en el resto de la API.",
+      "Catálogo de las veredas y cascos urbanos que cubre el SAT. Sirve para obtener los códigos que luego se usan en el resto de la API.",
     endpoints: [
       {
         path: "/api/v1/veredas",
@@ -214,7 +214,7 @@ export const API_GROUPS: ApiGroup[] = [
     id: "alertas",
     title: "Alertas",
     intro:
-      "Las alertas que Vigía emitió en las últimas 72 horas. Son las mismas que reciben los suscriptores, pero la API nunca expone datos de ellos.",
+      "Las alertas que el SAT emitió en las últimas 72 horas. Son las mismas que reciben los suscriptores, pero la API nunca expone datos de ellos.",
     endpoints: [
       {
         path: "/api/v1/alertas",
@@ -261,7 +261,7 @@ export const API_GROUPS: ApiGroup[] = [
     id: "sismos",
     title: "Sismos",
     intro:
-      "Sismos recientes en el área de Vigía. Une el catálogo del Servicio Geológico Colombiano (SGC) y el de USGS, y cuando ambos reportan el mismo evento conserva el de SGC.",
+      "Sismos recientes en el área del SAT. Une el catálogo del Servicio Geológico Colombiano (SGC) y el de USGS, y cuando ambos reportan el mismo evento conserva el de SGC.",
     endpoints: [
       {
         path: "/api/v1/sismos",
